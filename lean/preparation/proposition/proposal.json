@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t$ be the Thue–Morse word starting with $a$, the fixed point of $a\\mapsto ab,\\ b\\mapsto ba$. For every positive length $n$, let $u_n=t_0t_1\\cdots t_{n-1}$.",
+      "id": "literal-prefix",
+      "lean_fragment": "def TMSharp.letter : Nat → Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P(n)$ for the minimum number of nonempty palindrome pieces whose concatenation is $u_n$",
+      "id": "ordinary-minimum",
+      "lean_fragment": "def TMSharp.palFactors (w : List Bool) (k : Nat) : Prop :=\n  ∃ ps : List (List Bool), ps.flatten = w ∧ ps.length = k ∧\n    ∀ p ∈ ps, p ≠ [] ∧ List.Palindrome p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $C(n)$ for the minimum number of nonempty pieces whose concatenation is $u_n$ and each of which is a palindrome or an antipalindrome. Here an antipalindrome $w$ satisfies $w=E(\\operatorname{rev}(w))$, where $E$ exchanges $a$ and $b$ letterwise.",
+      "id": "mixed-minimum",
+      "lean_fragment": "def TMSharp.allowed (w : List Bool) : Prop :=\n  List.Palindrome w ∨ w = w.reverse.map Bool.not",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\forall n\\ge1,\\ P(n)\\le2C(n))",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "∀ n : Nat, 1 ≤ n →\n    TMSharp.palLength (TMSharp.prefix n) ≤ 2 * TMSharp.mixedLength (TMSharp.prefix n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\exists n\\ge1,\\ P(n)=2C(n)>0)",
+      "id": "positive-attainment",
+      "lean_fragment": "∃ n : Nat, 1 ≤ n ∧\n    TMSharp.palLength (TMSharp.prefix n) = 2 * TMSharp.mixedLength (TMSharp.prefix n) ∧\n    0 < TMSharp.palLength (TMSharp.prefix n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6a7ea0a8fbf5b690d7c457f3a3f34f581a10c49",
+  "reading": {
+    "en": {
+      "contribution": "The proposition captures the optimal uniform factor as the conjunction of an all-positive-prefix upper bound and one positive equality case.",
+      "credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová proposed the comparison and reported the finite equality examples in their 2018 preprint. At TrureTuring commit 28ebd83de70cc263bb273b1f5140cffafc25301c, sharp_factor_two_prefix proves the complete comparison via P(n) ≤ 2W(n) ≤ 2C(n) and computes both actual minima at n=2.",
+      "motivation": "Section 6 asks how much the minimum factor count can drop when antipalindromes are allowed in decompositions of Thue–Morse prefixes.",
+      "statement": "Let $t$ be the Thue–Morse word starting with $a$, the fixed point of $a\\mapsto ab,\\ b\\mapsto ba$. For every positive length $n$, let $u_n=t_0t_1\\cdots t_{n-1}$. Write $P(n)$ for the minimum number of nonempty palindrome pieces whose concatenation is $u_n$, and $C(n)$ for the minimum number of nonempty pieces whose concatenation is $u_n$ and each of which is a palindrome or an antipalindrome. Here an antipalindrome $w$ satisfies $w=E(\\operatorname{rev}(w))$, where $E$ exchanges $a$ and $b$ letterwise. Is the sharp uniform factor between these two minima equal to two, in the following sense?\n$$\n(\\forall n\\ge1,\\ P(n)\\le2C(n))\\quad\\land\\quad\n(\\exists n\\ge1,\\ P(n)=2C(n)>0).\n$$",
+      "title": "Sharp factor-two bound for the palindromic and combined pal-antipal lengths of Thue–Morse prefixes"
+    },
+    "zh": {
+      "contribution": "命题刻画最佳统一倍数，给出每个正长度前缀的二倍上界，并要求在正值处达到等号。",
+      "credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová 在 2018 年预印本提出这一比较并报告有限的等号实例。固定提交中的 TrureTuring 定理证明全称上界，并在长度二处验证两个最小值。",
+      "motivation": "论文第 6 节根据前缀计算，提出允许反回文段时 Thue–Morse 词前缀的最少段数能减少多少。",
+      "statement": "设 $t$ 为以 $a$ 开头的 Thue–Morse（图埃–莫尔斯）词，即替换 $a\\mapsto ab,\\ b\\mapsto ba$ 的不动点。对每个正长度 $n$，令 $u_n=t_0t_1\\cdots t_{n-1}$。记 $P(n)$ 为将 $u_n$ 拼接而成的非空回文段的最少个数，记 $C(n)$ 为将 $u_n$ 拼接而成且每段均为回文或反回文的非空段的最少个数。这里反回文 $w$ 满足 $w=E(\\operatorname{rev}(w))$，其中 $E$ 逐字母交换 $a$ 和 $b$。这两个最小值之间的最佳统一倍数是否为二，即下述命题是否成立？\n$$\n(\\forall n\\ge1,\\ P(n)\\le2C(n))\\quad\\land\\quad\n(\\exists n\\ge1,\\ P(n)=2C(n)>0).\n$$",
+      "title": "Thue–Morse 词前缀的回文长度与回文–反回文混合长度的最佳二倍界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-233733-7921-ThueMorseSharpPrefixFactorTwo",
+  "review_scope": {
+    "boundary_cases": "Length zero is excluded from the assertion. Singletons make both minimizations total, and length two attains the bound.",
+    "correspondence": {
+      "conclusion": "The ordinary minimum is at most twice the mixed minimum on every positive prefix, and equality holds at a positive cost.",
+      "correspondence": "Binary recursion gives the fixed point and List.range selects the prefix. Nat.find supplies both actual minima. The conjuncts encode the cap and its attainment.",
+      "definitions": "Example 3 describes the substitution a maps to ab and b maps to ba. The a-start fixed point obeys t(0)=a, t(2r)=t(r), and t(2r+1)=E(t(r)). The minima count nonempty consecutive factors in order. Ordinary factors are palindromes. Mixed factors may also be binary antipalindromes fixed by letter exchange after reversal.",
+      "hypotheses": "A positive-length prefix starts at zero in the binary word. Each piece is nonempty and the full concatenation is the prefix.",
+      "reviewer": "site-review-4io4eUd6_F1ev2Ze3k0LM0bgwwSCbDSHT3zxXzI67VU",
+      "scope": "The first sentence of the final paragraph of Section 6 proposes the uniform bound in the prefix setting. Its second sentence and Table 2 ask about unbounded equal ordinary and mixed costs. Section 4 studies maximal ordinary palindromic lengths over all factors.",
+      "source_statement": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová, Palindromic length of words and morphisms in class P, arXiv:1812.00711v2, Section 6, p. 13, final paragraph, first sentence, and Table 1, p. 14."
+    },
+    "dependencies": "Original definitions and computational evidence in Example 3, Section 6 and Table 1. The formal target uses Mathlib list palindromes, natural binary recursion and Nat.find.",
+    "domains": "Natural lengths and factor counts, with zero-start finite prefixes of the binary Thue–Morse word.",
+    "nonvacuity": "Table 1 gives the length-two prefix ab, with P(2)=2 and C(2)=1.",
+    "preparer": "site-publication-c6a7ea0a8fbf5b690d7c457f3a3f34f581a10c49",
+    "reviewer": "site-review-4io4eUd6_F1ev2Ze3k0LM0bgwwSCbDSHT3zxXzI67VU",
+    "source_sha256": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b",
+    "target_digest": "34bcf968ebe1b2522cdb2fce035ac1aee0c0b904c79ff142b6afbdd9e9bfc13d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Ambrož",
+      "Ondřej Kadlec",
+      "Zuzana Masáková",
+      "Edita Pelantová"
+    ],
+    "locator": "arXiv:1812.00711v2, §6, p. 13, last paragraph, first sentence: “Our computations suggest that including both palindromes and antipalindromes into the factorization of Thue-Morse word, one can reduce the number of factors by half (and not more), see Table 1.” Table 1, p. 14, includes the attainer n=2.",
+    "path": "README.md",
+    "prior_credit": "The four authors report the finite sharpness examples in Table 1, including ordinary length 2 and mixed length 1 for the prefix ab. The universal bound is posed as a computational suggestion in that version. The TrureTuring theorem at commit 28ebd83de70cc263bb273b1f5140cffafc25301c proves the bound for every positive prefix and certifies the positive attainer.",
+    "revision": "c6a7ea0a8fbf5b690d7c457f3a3f34f581a10c49",
+    "sha256": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b"
+  },
+  "source_digest": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b",
+  "sources": {
+    "README.md": {
+      "sha256": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Palindrome\nimport Mathlib.Data.Nat.Find\nimport Mathlib.Data.Nat.BinaryRec\n\n/-- The literal zero-indexed Thue–Morse word, with false = a and true = b. -/\ndef TMSharp.letter : Nat → Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity\n\n/-- The length-n prefix, in left-to-right order. -/\ndef TMSharp.prefix (n : Nat) : List Bool :=\n  (List.range n).map (fun i => letter (0 + i))\n\n/-- A decomposition into exactly k nonempty consecutive palindrome pieces. -/\ndef TMSharp.palFactors (w : List Bool) (k : Nat) : Prop :=\n  ∃ ps : List (List Bool), ps.flatten = w ∧ ps.length = k ∧\n    ∀ p ∈ ps, p ≠ [] ∧ List.Palindrome p\n\n/-- A piece is a palindrome or is fixed by reversal followed by letter exchange. -/\ndef TMSharp.allowed (w : List Bool) : Prop :=\n  List.Palindrome w ∨ w = w.reverse.map Bool.not\n\n/-- A decomposition into exactly k nonempty consecutive allowed pieces. -/\ndef TMSharp.mixedFactors (w : List Bool) (k : Nat) : Prop :=\n  ∃ ps : List (List Bool), ps.flatten = w ∧ ps.length = k ∧\n    ∀ p ∈ ps, p ≠ [] ∧ allowed p\n\n/-- The actual minimum ordinary palindromic length. -/\nnoncomputable def TMSharp.palLength (w : List Bool) : Nat := by\n  classical\n  have he : ∃ k, palFactors w k := by\n    refine ⟨w.length, w.map (fun a => [a]), ?_, by simp, ?_⟩\n    · induction w with\n      | nil => rfl\n      | cons a w ih => simpa using congrArg (List.cons a) ih\n    · intro p hp\n      obtain ⟨a, _, rfl⟩ := List.mem_map.mp hp\n      exact ⟨by simp, List.Palindrome.singleton a⟩\n  exact Nat.find he\n\n/-- The actual minimum mixed palindromic and antipalindromic length. -/\nnoncomputable def TMSharp.mixedLength (w : List Bool) : Nat := by\n  classical\n  have he : ∃ k, mixedFactors w k := by\n    refine ⟨w.length, w.map (fun a => [a]), ?_, by simp, ?_⟩\n    · induction w with\n      | nil => rfl\n      | cons a w ih => simpa using congrArg (List.cons a) ih\n    · intro p hp\n      obtain ⟨a, _, rfl⟩ := List.mem_map.mp hp\n      exact ⟨by simp, Or.inl (List.Palindrome.singleton a)⟩\n  exact Nat.find he\n\n/-- Sharp factor-two comparison, arXiv:1812.00711v2, §6 and Table 1. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : Nat, 1 ≤ n →\n    TMSharp.palLength (TMSharp.prefix n) ≤ 2 * TMSharp.mixedLength (TMSharp.prefix n)) ∧\n  (∃ n : Nat, 1 ≤ n ∧\n    TMSharp.palLength (TMSharp.prefix n) = 2 * TMSharp.mixedLength (TMSharp.prefix n) ∧\n    0 < TMSharp.palLength (TMSharp.prefix n))\n",
+    "state": "preparing",
+    "target_digest": "34bcf968ebe1b2522cdb2fce035ac1aee0c0b904c79ff142b6afbdd9e9bfc13d"
+  },
+  "target_id": "proposition"
+}
