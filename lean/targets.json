@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-233733-7921-ThueMorseSharpPrefixFactorTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t$ be the Thue–Morse word starting with $a$, the fixed point of $a\\mapsto ab,\\ b\\mapsto ba$. For every positive length $n$, let $u_n=t_0t_1\\cdots t_{n-1}$. Write $P(n)$ for the minimum number of nonempty palindrome pieces whose concatenation is $u_n$, and $C(n)$ for the minimum number of nonempty pieces whose concatenation is $u_n$ and each of which is a palindrome or an antipalindrome. Here an antipalindrome $w$ satisfies $w=E(\\operatorname{rev}(w))$, where $E$ exchanges $a$ and $b$ letterwise. Is the sharp uniform factor between these two minima equal to two, in the following sense?\n$$\n(\\forall n\\ge1,\\ P(n)\\le2C(n))\\quad\\land\\quad\n(\\exists n\\ge1,\\ P(n)=2C(n)>0).\n$$",
+          "title": "Sharp factor-two bound for the palindromic and combined pal-antipal lengths of Thue–Morse prefixes",
+          "value": "The best uniform factor quantifies the maximum possible improvement from allowing exchange-reversal antipalindromes in a minimum prefix factorization of the Thue–Morse word."
+        },
+        "zh": {
+          "statement": "设 $t$ 为以 $a$ 开头的 Thue–Morse（图埃–莫尔斯）词，即替换 $a\\mapsto ab,\\ b\\mapsto ba$ 的不动点。对每个正长度 $n$，令 $u_n=t_0t_1\\cdots t_{n-1}$。记 $P(n)$ 为将 $u_n$ 拼接而成的非空回文段的最少个数，记 $C(n)$ 为将 $u_n$ 拼接而成且每段均为回文或反回文的非空段的最少个数。这里反回文 $w$ 满足 $w=E(\\operatorname{rev}(w))$，其中 $E$ 逐字母交换 $a$ 和 $b$。这两个最小值之间的最佳统一倍数是否为二，即下述命题是否成立？\n$$\n(\\forall n\\ge1,\\ P(n)\\le2C(n))\\quad\\land\\quad\n(\\exists n\\ge1,\\ P(n)=2C(n)>0).\n$$",
+          "title": "Thue–Morse 词前缀的回文长度与回文–反回文混合长度的最佳二倍界",
+          "value": "最佳统一倍数精确刻画在 Thue–Morse 词前缀的最少分段问题中，允许交换字母后反转不变的反回文段所能带来的最大改进。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Ondřej Kadlec",
+          "Zuzana Masáková",
+          "Edita Pelantová"
+        ],
+        "locator": "arXiv:1812.00711v2, §6, p. 13, last paragraph, first sentence: “Our computations suggest that including both palindromes and antipalindromes into the factorization of Thue-Morse word, one can reduce the number of factors by half (and not more), see Table 1.” Table 1, p. 14, includes the attainer n=2.",
+        "path": "README.md",
+        "prior_credit": "The four authors report the finite sharpness examples in Table 1, including ordinary length 2 and mixed length 1 for the prefix ab. The universal bound is posed as a computational suggestion in that version. The TrureTuring theorem at commit 28ebd83de70cc263bb273b1f5140cffafc25301c proves the bound for every positive prefix and certifies the positive attainer.",
+        "revision": "c6a7ea0a8fbf5b690d7c457f3a3f34f581a10c49",
+        "sha256": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b"
+      },
+      "state": "preparing",
+      "target_digest": "34bcf968ebe1b2522cdb2fce035ac1aee0c0b904c79ff142b6afbdd9e9bfc13d"
+    }
+  }
 }
