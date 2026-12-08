@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prefix function also defines the empty prefix. Both assertion clauses concern positive length.",
+      "clause": "literal-prefix",
+      "conclusion": "Both minima apply to the same literal length-n prefix of this fixed point.",
+      "definitions": "Example 3 describes the substitution a maps to ab and b maps to ba. The a-start fixed point obeys t(0)=a, t(2r)=t(r), and t(2r+1)=E(t(r)). Binary recursion with Boolean inequality accumulates digit parity. List.range n selects the indices from zero through n−1 in order.",
+      "dependencies": "Example 3, Section 4 on the Thue–Morse word, Section 6 on prefix comparisons, and the equations for Lean Nat.binaryRec.",
+      "hypotheses": "The word starts with a, encoded by false. The only two letters are false and true.",
+      "nonvacuity": "The first two letters are a and b.",
+      "quantifiers": "The definitions supply the length-n zero-indexed prefix for each positive integer n.",
+      "scope_and_credit": "The fixed starting letter chooses the convention in the pinned computation. Globally exchanging a and b preserves both costs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list of pieces can concatenate only to the empty word. A one-letter word has one ordinary piece.",
+      "clause": "ordinary-minimum",
+      "conclusion": "TMSharp.palLength computes the actual ordinary minimum.",
+      "definitions": "List flattening gives consecutive pieces in order, ps.length counts the pieces, and List.Palindrome is the ordinary reversal symmetry.",
+      "dependencies": "Section 1 defines palindromic length and Section 6 specializes the comparison to prefixes. Nat.find gives the least attainable count.",
+      "hypotheses": "The pieces are nonempty and their concatenation is the entire prefix.",
+      "nonvacuity": "Singleton factors witness existence for both Nat.find definitions.",
+      "quantifiers": "Over all numbers of pieces k, Nat.find returns the least k satisfying palFactors.",
+      "scope_and_credit": "The four authors use the ordinary palindromic length of the prefix in Table 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Single letters are palindromes. A binary antipalindrome has even length because a central letter would have to equal its exchange.",
+      "clause": "mixed-minimum",
+      "conclusion": "TMSharp.mixedLength is the actual minimum in the mixed problem.",
+      "definitions": "Bool.not is E on the binary alphabet. Mapping it over the reversed list gives E(rev(w)). mixedFactors uses the disjunction allowed at each piece.",
+      "dependencies": "Section 6, p. 13, defines E-reversal antipalindromes and the mixed factorization minimum.",
+      "hypotheses": "Every mixed factor is nonempty and the listed factors flatten to the target word in order.",
+      "nonvacuity": "Singleton factors witness existence for both Nat.find definitions. The word ab itself is an antipalindrome.",
+      "quantifiers": "Over all numbers of pieces k, Nat.find returns the least k satisfying mixedFactors.",
+      "scope_and_credit": "The mixed factorization cost is the combined pal-antipal length attributed to the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive prefix is included, and there is no upper bound on n.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "Allowing antipalindromes can save at most half of the minimum ordinary number of pieces.",
+      "definitions": "The two sides are the actual ordinary and mixed costs of TMSharp.prefix n.",
+      "dependencies": "The first sentence of the final paragraph of Section 6 supplies the proposed cap. At TrureTuring commit 28ebd83de70cc263bb273b1f5140cffafc25301c, sharp_factor_two_prefix proves the complete comparison via P(n) ≤ 2W(n) ≤ 2C(n) and computes both actual minima at n=2.",
+      "hypotheses": "The only length condition is 1 ≤ n.",
+      "nonvacuity": "The positive prefix ab attains the bound.",
+      "quantifiers": "All positive natural n are quantified.",
+      "scope_and_credit": "The four authors give the computational suggestion. The cited TrureTuring theorem proves the universal claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix cannot witness the equality required here.",
+      "clause": "positive-attainment",
+      "conclusion": "The uniform factor two is attained and every smaller factor fails at this witness.",
+      "definitions": "The same two minima appear in the equality and ordinary cost gives positivity.",
+      "dependencies": "Section 6 and the first row of Table 1. The existential branch of the pinned theorem exhibits n=2.",
+      "hypotheses": "The prefix length and the attained cost are both positive.",
+      "nonvacuity": "Table 1 gives the length-two prefix ab, with P(2)=2 and C(2)=1. The word ab is a single antipalindrome, and its two singletons form a minimum palindrome factorization.",
+      "quantifiers": "Existence of one positive prefix with positive ordinary cost and equality suffices for sharpness.",
+      "scope_and_credit": "The authors supplied the finite witness in Table 1. TrureTuring certifies it using the actual Lean minima.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "055155a9b75968ee79168a68301a4127a4b19ad90bfc2f71d43831ae0b9853f6",
+  "repository": "lean4human/L4H-20261208-233733-7921-ThueMorseSharpPrefixFactorTwo",
+  "reviewer_operation": "site-review-4io4eUd6_F1ev2Ze3k0LM0bgwwSCbDSHT3zxXzI67VU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "arXiv:1812.00711v2, Section 6, p. 13, final paragraph, first sentence, and Table 1, p. 14. The surrounding prose and both captions explicitly refer to prefixes. “By half (and not more)” and Table 1 give the cap and a positive attainer. The freeze presents this as the authors' unnumbered computational suggestion in quantified form. Every positive natural prefix length is subject to the upper bound. One positive natural prefix length with positive ordinary cost establishes attainment. The minima count nonempty consecutive factors in order. Ordinary factors are palindromes. Mixed factors may also be binary antipalindromes fixed by letter exchange after reversal. Table 1 gives the length-two prefix ab, with P(2)=2 and C(2)=1. The first sentence of the final paragraph of Section 6 proposes the uniform bound in the prefix setting. Its second sentence and Table 2 ask about unbounded equal ordinary and mixed costs. Section 4 studies maximal ordinary palindromic lengths over all factors.",
+  "source_digest": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b",
+  "target_id": "proposition"
+}

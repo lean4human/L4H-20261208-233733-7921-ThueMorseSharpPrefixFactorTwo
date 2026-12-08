@@ -24,6 +24,30 @@
           "value": "最佳统一倍数精确刻画在 Thue–Morse 词前缀的最少分段问题中，允许交换字母后反转不变的反回文段所能带来的最大改进。"
         }
       },
+      "review": {
+        "boundary_cases": "Length zero is excluded from the assertion. Singletons make both minimizations total, and length two attains the bound.",
+        "correspondence": {
+          "conclusion": "The ordinary minimum is at most twice the mixed minimum on every positive prefix, and equality holds at a positive cost.",
+          "correspondence": "Binary recursion gives the fixed point and List.range selects the prefix. Nat.find supplies both actual minima. The conjuncts encode the cap and its attainment.",
+          "definitions": "Example 3 describes the substitution a maps to ab and b maps to ba. The a-start fixed point obeys t(0)=a, t(2r)=t(r), and t(2r+1)=E(t(r)). The minima count nonempty consecutive factors in order. Ordinary factors are palindromes. Mixed factors may also be binary antipalindromes fixed by letter exchange after reversal.",
+          "hypotheses": "A positive-length prefix starts at zero in the binary word. Each piece is nonempty and the full concatenation is the prefix.",
+          "reviewer": "site-review-4io4eUd6_F1ev2Ze3k0LM0bgwwSCbDSHT3zxXzI67VU",
+          "scope": "The first sentence of the final paragraph of Section 6 proposes the uniform bound in the prefix setting. Its second sentence and Table 2 ask about unbounded equal ordinary and mixed costs. Section 4 studies maximal ordinary palindromic lengths over all factors.",
+          "source_statement": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová, Palindromic length of words and morphisms in class P, arXiv:1812.00711v2, Section 6, p. 13, final paragraph, first sentence, and Table 1, p. 14."
+        },
+        "dependencies": "Original definitions and computational evidence in Example 3, Section 6 and Table 1. The formal target uses Mathlib list palindromes, natural binary recursion and Nat.find.",
+        "domains": "Natural lengths and factor counts, with zero-start finite prefixes of the binary Thue–Morse word.",
+        "evidence": {
+          "audit_sha256": "196a0cfcd4ebc13aa04365ba7b6687d163fd4a5ab4ad2a0c1593a2a410024611",
+          "owner_pull_request": 1,
+          "proposal_sha256": "055155a9b75968ee79168a68301a4127a4b19ad90bfc2f71d43831ae0b9853f6"
+        },
+        "nonvacuity": "Table 1 gives the length-two prefix ab, with P(2)=2 and C(2)=1.",
+        "preparer": "site-publication-c6a7ea0a8fbf5b690d7c457f3a3f34f581a10c49",
+        "reviewer": "site-review-4io4eUd6_F1ev2Ze3k0LM0bgwwSCbDSHT3zxXzI67VU",
+        "source_sha256": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b",
+        "target_digest": "34bcf968ebe1b2522cdb2fce035ac1aee0c0b904c79ff142b6afbdd9e9bfc13d"
+      },
       "source": {
         "authors": [
           "Petr Ambrož",
@@ -37,7 +61,7 @@
         "revision": "c6a7ea0a8fbf5b690d7c457f3a3f34f581a10c49",
         "sha256": "881002fc22e200a17ec8ecf3674aa578f0bea5768e73b96af9be64190bbc5e9b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34bcf968ebe1b2522cdb2fce035ac1aee0c0b904c79ff142b6afbdd9e9bfc13d"
     }
   }
